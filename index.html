@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kegiatan Harian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="halaman-login" class="login-container">
+        <div class="login-box">
+            <h2 id="judul-login">Masuk Aplikasi</h2>
+            <p id="sub-login">Silakan masukkan akun Anda</p>
+            
+            <form id="form-login">
+                <input type="text" id="login-username" placeholder="Buat / Masukkan Username" required>
+                <input type="password" id="login-password" placeholder="Buat / Masukkan Password" required>
+                <button type="submit" id="btn-login">MASUK</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="halaman-utama" class="app-container" style="display: none;">
+        
+        <div style="background: #0f172a; padding: 10px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #1e3a8a; overflow: hidden;">
+            <marquee behavior="scroll" direction="left" scrollamount="5" style="color: #60a5fa; font-weight: 600; font-size: 0.95rem; display: block;">
+                Selamat datang, apakah tuan siap menjalani kegiatan hari ini?
+            </marquee>
+        </div>
+
+        <header class="app-header">
+            <h1>Rencana Kegiatan Harian</h1>
+            <div id="jam-digital">00:00:00</div>
+            <p id="info-kegiatan-sekarang">BELUM ADA KEGIATAN YANG DIPILIH</p>
+            
+            <div style="margin-top: 15px;">
+                <button id="btn-mulai-jam" disabled style="padding: 10px 25px; background: #334155; color: #94a3b8; border: none; border-radius: 50px; font-weight: bold; cursor: not-allowed; font-size: 0.9rem; transition: 0.3s;">
+                    Pilih Kegiatan di Bawah Dulu
+                </button>
+            </div>
+        </header>
+
+        <section class="motivasi-container">
+            <div class="quote-box">
+                <p id="teks-motivasi">"Fokus saja lakukan apa yang harus dilakukan hari ini dengan maksimal. Tentang hari esok, biar kita pikirkan nanti. Selesaikan hari ini dengan hebat!"</p>
+                <span id="author-motivasi">Developer: By I Gede Budi</span>
+            </div>
+        </section>
+
+        <section class="jadwal-container">
+            <h2>Daftar Kegiatan Hari Ini</h2>
+            
+            <form id="form-kegiatan" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="input-nama" placeholder="Nama Kegiatan..." required style="flex: 2; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white;">
+                <input type="time" id="input-mulai" required style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white;">
+                <input type="time" id="input-selesai" required style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white;">
+                
+                <select id="input-kategori" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white;">
+                    <option value="rutin">Rutinitas</option>
+                    <option value="fokus">Utama</option>
+                    <option value="istirahat">Istirahat</option>
+                </select>
+                
+                <button type="submit" style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Tambah</button>
+            </form>
+            
+            <table class="tabel-jadwal">
+                <thead>
+                    <tr>
+                        <th>Pilih</th>
+                        <th>Waktu</th>
+                        <th>Nama Kegiatan</th>
+                        <th>Kategori</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="konten-tabel"></tbody>
+            </table>
+        </section>
+        
+        <div style="text-align: right; margin-top: 20px;">
+            <button onclick="logout()" style="background: transparent; color: #94a3b8; border: none; cursor: pointer; text-decoration: underline; font-size: 0.85rem;">Keluar Akun</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
